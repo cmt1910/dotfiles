@@ -1,0 +1,27 @@
+[settings.dotfiles]
+root = "~/dotfiles"
+default_mode = "symlink"
+
+[dotfiles]
+"~/.zshrc" = { mode = "symlink" }
+"~/.p10k.zsh" = { mode = "symlink" }
+"~/.gitconfig" = { mode = "symlink" }
+"~/.config/ghostty/config" = { mode = "symlink" }
+"~/.config/git/ignore" = { mode = "symlink" }
+"~/.config/sheldon/plugins.toml" = { mode = "symlink" }
+"~/.config/zed/settings.json" = { mode = "symlink" }
+
+[bootstrap.brew]
+# デフォルトではmiseが導入したCaskをbrewコマンドが認識しない
+homebrew_metadata = true
+
+[bootstrap.packages]
+"brew:fzf" = "latest"
+"brew:gh" = "latest"
+"brew:sheldon" = "latest"
+"brew-cask:ghostty" = "latest"
+"brew-cask:zed" = "latest"
+
+[tools]
+flutter = "latest"
+node = "lts"
