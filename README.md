@@ -3,13 +3,21 @@
 ## OS
 
 - [x] macOS
-- [ ] Linux
-- [ ] Windows
+- [x] Windows
 
 ## Requirements
 
+### macOS
+
 - [Homebrew](https://brew.sh/)
 - [jdx/mise](https://github.com/jdx/mise)
+
+### Windows
+
+- [winget](https://learn.microsoft.com/windows/package-manager/winget/)
+- [jdx/mise](https://github.com/jdx/mise)
+- [PowerShell 7](https://github.com/PowerShell/PowerShell)
+- 開発者モードの有効化
 
 ## Usage
 

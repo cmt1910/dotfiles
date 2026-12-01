@@ -3,71 +3,8 @@ root = "~/dotfiles"
 default_mode = "symlink"
 
 [dotfiles]
-"~/.zshrc" = { mode = "symlink" }
-"~/.p10k.zsh" = { mode = "symlink" }
 "~/.gitconfig" = { mode = "symlink" }
-"~/.config/ghostty/config" = { mode = "symlink" }
 "~/.config/git/ignore" = { mode = "symlink" }
-"~/.config/sheldon/plugins.toml" = { mode = "symlink" }
-"~/.config/zed/settings.json" = { mode = "symlink" }
-
-[bootstrap.brew]
-# デフォルトではmiseが導入したCaskをbrewコマンドが認識しない
-homebrew_metadata = true
-
-[bootstrap.packages]
-"brew:fzf" = "latest"
-"brew:gh" = "latest"
-"brew:sheldon" = "latest"
-"brew-cask:ghostty" = "latest"
-"brew-cask:zed" = "latest"
-
-# macOSの設定
-[bootstrap.macos.defaults.NSGlobalDomain]
-AppleShowAllExtensions = true
-KeyRepeat = 2.0
-InitialKeyRepeat = 30.0
-AppleInterfaceStyleSwitchesAutomatically = true
-AppleMiniaturizeOnDoubleClick = false
-"com.apple.trackpad.scaling" = 0.875
-"com.apple.mouse.scaling" = 3.0
-"com.apple.mouse.linear" = true
-
-[bootstrap.macos.defaults."com.apple.dock"]
-autohide = true
-autohide-delay = 0.0
-autohide-time-modifier = 0.65
-tilesize = 50.0
-mineffect = "scale"
-minimize-to-application = true
-show-recents = false
-wvous-br-corner = 14
-
-[bootstrap.macos.defaults."com.apple.finder"]
-AppleShowAllFiles = true
-ShowPathbar = true
-FXPreferredViewStyle = "Nlsv"
-NewWindowTarget = "PfHm"
-
-[bootstrap.macos.defaults."com.apple.AppleMultitouchTrackpad"]
-Clicking = true
-
-[bootstrap.macos.defaults."com.apple.driver.AppleBluetoothMultitouch.trackpad"]
-Clicking = true
-
-[bootstrap.macos.defaults."com.apple.screencapture"]
-show-thumbnail = false
-target = "clipboard"
-target-screenshot = "clipboard"
-
-[bootstrap.macos.defaults."com.apple.WindowManager"]
-EnableTiledWindowMargins = false
-HideDesktop = true
-
-[bootstrap.macos.defaults."com.apple.menuextra.clock"]
-ShowDate = 0
-ShowDayOfWeek = true
-ShowAMPM = true
 
 [tools]
 flutter = "latest"

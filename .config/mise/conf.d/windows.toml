@@ -1,0 +1,16 @@
+[dotfiles]
+"~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1" = { source = "../../../.config/powershell/Microsoft.PowerShell_profile.ps1", mode = "symlink", variants = [{ os = "windows" }] }
+"~/.config/oh-my-posh/p10k-classic.omp.json" = { mode = "symlink", variants = [{ os = "windows" }] }
+"~/AppData/Roaming/Zed/settings.json" = { source = "../../../.config/zed/settings.json", mode = "symlink", variants = [{ os = "windows" }] }
+
+[bootstrap.packages]
+"winget:junegunn.fzf" = "latest"
+"winget:GitHub.cli" = "latest"
+"winget:JanDeDobbeleer.OhMyPosh" = "latest"
+"winget:Microsoft.PowerShell" = "latest"
+"winget:Microsoft.WindowsTerminal" = "latest"
+"winget:ZedIndustries.Zed" = "latest"
+
+[tasks.bootstrap]
+run = "true"
+run_windows = "pwsh -NoProfile -Command \"if (-not (Get-Module -ListAvailable -Name PSFzf)) { Install-PSResource -Name PSFzf -Scope CurrentUser -TrustRepository }\""
