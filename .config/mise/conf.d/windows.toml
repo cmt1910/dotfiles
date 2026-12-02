@@ -1,7 +1,7 @@
 [dotfiles]
-"~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1" = { source = "../../../.config/powershell/Microsoft.PowerShell_profile.ps1", mode = "symlink", variants = [{ os = "windows" }] }
+"~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1" = { source = "~/dotfiles/.config/powershell/Microsoft.PowerShell_profile.ps1", mode = "symlink", variants = [{ os = "windows" }] }
 "~/.config/oh-my-posh/p10k-classic.omp.json" = { mode = "symlink", variants = [{ os = "windows" }] }
-"~/AppData/Roaming/Zed/settings.json" = { source = "../../../.config/zed/settings.json", mode = "symlink", variants = [{ os = "windows" }] }
+"~/AppData/Roaming/Zed/settings.json" = { source = "~/dotfiles/.config/zed/settings.json", mode = "symlink", variants = [{ os = "windows" }] }
 
 [bootstrap.packages]
 "winget:junegunn.fzf" = "latest"
