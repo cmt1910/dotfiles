@@ -16,6 +16,11 @@ if (Get-Command mise -ErrorAction SilentlyContinue) {
     mise activate pwsh | Out-String | Invoke-Expression
 }
 
+if (Get-Command carapace -ErrorAction SilentlyContinue) {
+    $env:CARAPACE_BRIDGES = 'zsh,fish,bash,inshellisense'
+    carapace _carapace powershell | Out-String | Invoke-Expression
+}
+
 if (Get-Command oh-my-posh -ErrorAction SilentlyContinue) {
     $ompConfig = Join-Path $HOME '.config\oh-my-posh\p10k-classic.omp.json'
     if (Test-Path $ompConfig) {
@@ -35,6 +40,7 @@ if (Get-Module PSReadLine) {
         -HistorySaveStyle SaveIncrementally `
         -PredictionSource HistoryAndPlugin `
         -PredictionViewStyle InlineView `
+        -Colors @{ Selection = "`e[7m" } `
         -AddToHistoryHandler {
             param([string]$line)
             return -not [string]::IsNullOrWhiteSpace($line)
@@ -47,6 +53,9 @@ if (Get-Module PSReadLine) {
     }
 
     if ((Get-Command fzf -ErrorAction SilentlyContinue) -and (Get-Module -ListAvailable -Name PSFzf)) {
+        if ($env:FZF_DEFAULT_OPTS -notmatch '(^|\s)--ansi(\s|$)') {
+            $env:FZF_DEFAULT_OPTS = (@($env:FZF_DEFAULT_OPTS, '--ansi') -join ' ').Trim()
+        }
         Import-Module PSFzf
         Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+t' -PSReadlineChordReverseHistory 'Ctrl+r'
         Set-PSReadLineKeyHandler -Key Tab -ScriptBlock { Invoke-FzfTabCompletion }
