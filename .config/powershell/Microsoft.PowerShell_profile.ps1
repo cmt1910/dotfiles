@@ -12,24 +12,6 @@ if ($pubCacheBin -and (Test-Path $pubCacheBin) -and -not ($env:PATH -split [Syst
     $env:PATH = "$env:PATH$([System.IO.Path]::PathSeparator)$pubCacheBin"
 }
 
-if (Get-Command mise -ErrorAction SilentlyContinue) {
-    mise activate pwsh | Out-String | Invoke-Expression
-}
-
-if (Get-Command carapace -ErrorAction SilentlyContinue) {
-    $env:CARAPACE_BRIDGES = 'zsh,fish,bash,inshellisense'
-    carapace _carapace powershell | Out-String | Invoke-Expression
-}
-
-if (Get-Command oh-my-posh -ErrorAction SilentlyContinue) {
-    $ompConfig = Join-Path $HOME '.config\oh-my-posh\p10k-classic.omp.json'
-    if (Test-Path $ompConfig) {
-        oh-my-posh init pwsh --config $ompConfig | Invoke-Expression
-    } else {
-        oh-my-posh init pwsh | Invoke-Expression
-    }
-}
-
 if (Get-Module PSReadLine) {
     # EditMode変更でキーハンドラがリセットされるため最初に設定する
     Set-PSReadLineOption `
@@ -52,14 +34,31 @@ if (Get-Module PSReadLine) {
         . $autoPairScript
     }
 
-    if ((Get-Command fzf -ErrorAction SilentlyContinue) -and (Get-Module -ListAvailable -Name PSFzf)) {
+    if ((Get-Command fzf -ErrorAction SilentlyContinue) -and (Import-Module PSFzf -PassThru -ErrorAction SilentlyContinue)) {
         if ($env:FZF_DEFAULT_OPTS -notmatch '(^|\s)--ansi(\s|$)') {
             $env:FZF_DEFAULT_OPTS = (@($env:FZF_DEFAULT_OPTS, '--ansi') -join ' ').Trim()
         }
-        Import-Module PSFzf
         Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+t' -PSReadlineChordReverseHistory 'Ctrl+r'
         Set-PSReadLineKeyHandler -Key Tab -ScriptBlock { Invoke-FzfTabCompletion }
     } else {
         Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
     }
+}
+
+if (Get-Command carapace -ErrorAction SilentlyContinue) {
+    $env:CARAPACE_BRIDGES = 'zsh,fish,bash,inshellisense'
+    carapace _carapace | Out-String | Invoke-Expression
+}
+
+if (Get-Command oh-my-posh -ErrorAction SilentlyContinue) {
+    $ompConfig = Join-Path $HOME '.config\oh-my-posh\p10k-classic.omp.json'
+    if (Test-Path $ompConfig) {
+        oh-my-posh init pwsh --config $ompConfig | Invoke-Expression
+    } else {
+        oh-my-posh init pwsh | Invoke-Expression
+    }
+}
+
+if (Get-Command mise -ErrorAction SilentlyContinue) {
+    (&mise activate pwsh) | Out-String | Invoke-Expression
 }
