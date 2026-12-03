@@ -11,6 +11,7 @@
 "winget:Microsoft.WindowsTerminal" = "latest"
 "winget:ZedIndustries.Zed" = "latest"
 "winget:rsteube.Carapace" = "latest"
+"winget:BurntSushi.ripgrep.MSVC" = "latest"
 
 [tasks.bootstrap]
 run = "true"

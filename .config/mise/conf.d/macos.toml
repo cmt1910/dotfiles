@@ -12,6 +12,7 @@ homebrew_metadata = true
 [bootstrap.packages]
 "brew:fzf" = "latest"
 "brew:gh" = "latest"
+"brew:ripgrep" = "latest"
 "brew:sheldon" = "latest"
 "brew-cask:ghostty" = "latest"
 "brew-cask:zed" = "latest"
