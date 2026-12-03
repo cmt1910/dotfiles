@@ -12,6 +12,8 @@ if ($pubCacheBin -and (Test-Path $pubCacheBin) -and -not ($env:PATH -split [Syst
     $env:PATH = "$env:PATH$([System.IO.Path]::PathSeparator)$pubCacheBin"
 }
 
+$useFzfTabCompletion = $false
+
 if (Get-Module PSReadLine) {
     # EditMode変更でキーハンドラがリセットされるため最初に設定する
     Set-PSReadLineOption `
@@ -40,6 +42,7 @@ if (Get-Module PSReadLine) {
         }
         Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+t' -PSReadlineChordReverseHistory 'Ctrl+r'
         Set-PSReadLineKeyHandler -Key Tab -ScriptBlock { Invoke-FzfTabCompletion }
+        $useFzfTabCompletion = $true
     } else {
         Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
     }
@@ -47,7 +50,14 @@ if (Get-Module PSReadLine) {
 
 if (Get-Command carapace -ErrorAction SilentlyContinue) {
     $env:CARAPACE_BRIDGES = 'zsh,fish,bash,inshellisense'
-    carapace _carapace | Out-String | Invoke-Expression
+    $carapaceInit = carapace _carapace | Out-String
+    if ($useFzfTabCompletion) {
+        $carapaceInit = $carapaceInit.Replace(
+            '[CompletionResult]::new($_.CompletionText,',
+            '[CompletionResult]::new("$($_.CompletionText)".TrimEnd('' ''),'
+        )
+    }
+    $carapaceInit | Invoke-Expression
 }
 
 if (Get-Command oh-my-posh -ErrorAction SilentlyContinue) {
