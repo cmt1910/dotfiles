@@ -41,7 +41,14 @@ if (Get-Module PSReadLine) {
             $env:FZF_DEFAULT_OPTS = (@($env:FZF_DEFAULT_OPTS, '--ansi') -join ' ').Trim()
         }
         Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+t' -PSReadlineChordReverseHistory 'Ctrl+r'
-        Set-PSReadLineKeyHandler -Key Tab -ScriptBlock { Invoke-FzfTabCompletion }
+        Set-PSReadLineKeyHandler -Key Tab -ScriptBlock {
+            $global:_fzfUseCachedPrompt = $true
+            try {
+                Invoke-FzfTabCompletion
+            } finally {
+                $global:_fzfUseCachedPrompt = $false
+            }
+        }
         $useFzfTabCompletion = $true
     } else {
         Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
@@ -71,4 +78,20 @@ if (Get-Command oh-my-posh -ErrorAction SilentlyContinue) {
 
 if (Get-Command mise -ErrorAction SilentlyContinue) {
     (&mise activate pwsh) | Out-String | Invoke-Expression
+}
+
+if ($useFzfTabCompletion -and -not (Test-Path variable:global:__fzf_previous_prompt_function)) {
+    $global:_fzfUseCachedPrompt = $false
+    $global:_fzfCachedPrompt = $null
+    $global:__fzf_previous_prompt_function = $function:prompt
+    function global:prompt {
+        $previousSucceeded = $?
+        if ($global:_fzfUseCachedPrompt -and $null -ne $global:_fzfCachedPrompt) {
+            return $global:_fzfCachedPrompt
+        }
+        if (-not $previousSucceeded) { Write-Error '' -ErrorAction Ignore }
+        $rendered = & $global:__fzf_previous_prompt_function
+        $global:_fzfCachedPrompt = $rendered
+        return $rendered
+    }
 }
