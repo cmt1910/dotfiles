@@ -6,6 +6,11 @@ default_mode = "symlink"
 "~/.gitconfig" = { mode = "symlink" }
 "~/.config/git/ignore" = { mode = "symlink" }
 
+# AGENTS.md
+"~/.codex/AGENTS.md" = { source = "~/dotfiles/.config/agents/AGENTS.md", mode = "symlink" }
+"~/.claude/CLAUDE.md" = { source = "~/dotfiles/.config/agents/AGENTS.md", mode = "symlink" }
+"~/.gemini/GEMINI.md" = { source = "~/dotfiles/.config/agents/AGENTS.md", mode = "symlink" }
+
 [tools]
 flutter = "latest"
 node = "lts"
